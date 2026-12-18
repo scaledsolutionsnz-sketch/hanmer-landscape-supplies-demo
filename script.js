@@ -40,11 +40,3 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Email buttons -> Gmail compose (works without a desktop mail app)
-document.querySelectorAll("a[data-gmail]").forEach(function (a) {
-  var to = a.getAttribute("data-user") + "@" + a.getAttribute("data-domain");
-  var su = a.getAttribute("data-su") || "";
-  var body = a.getAttribute("data-body") || "";
-  a.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + su + "&body=" + body;
-  a.target = "_blank"; a.rel = "noopener";
-});
